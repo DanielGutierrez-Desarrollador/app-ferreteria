@@ -50,7 +50,7 @@ public class ProductoController {
     }
 
     //Endpoint de traer una lista de producto
-    @GetMapping("/traer_lista/")
+    @GetMapping
     public List<Producto> traerListaProductos(){
         List<Producto> listaDeProductos = producServ.findAllProducto();
     return listaDeProductos;
@@ -58,35 +58,32 @@ public class ProductoController {
 
     //Endpoint de Eliminar un producto
     @DeleteMapping("/eliminar/{idProducto}")
-    public String eliminarProducto(@PathVariable Long idProducto){
+    public ResponseEntity<String> eliminarProducto(@PathVariable Long idProducto){
 
-        Producto productoBd = producServ.findProducto(idProducto);
+        boolean eliminado = producServ.deleteProducto(idProducto);
 
-        String mensaje = (productoBd == null) ? "El producto elimino correctamente" : "No existe el producto con dicho condigo";
+        if (eliminado == false) {
 
-        return mensaje;
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("No se encontro un producto con el codigo: " + idProducto);
+        }
+
+        return ResponseEntity.ok("Producto eliminado correctamente");
     }
 
     //Endpoint de editar un producto
     @PutMapping()
-    public Producto editarProducto(@PathVariable Long idProducto,
-                                   @RequestBody Producto producto){
+    public ResponseEntity<?> editarProducto(@PathVariable Long idProducto,
+                                   @RequestBody Producto productoModificar){
 
         //Traemos el Producto desde la base de datos con el Id ingresado
-        Producto productoEdit = producServ.findProducto(idProducto);
+        Producto productoEdit = producServ.editProducto(idProducto, productoModificar);
 
-        //Seteamos los valores
-        productoEdit.setNombre(producto.getNombre());
-        productoEdit.setMarca(producto.getMarca());
-        productoEdit.setCategoria(producto.getCategoria());
-        productoEdit.setPrecio(producto.getPrecio());
-        productoEdit.setStock(producto.getStock());
-        productoEdit.setDescripcion(producto.getDescripcion());
-
-        //Mandamos el Producto modificado a la logica
-        producServ.saveProducto(productoEdit);
-
-        return producServ.findProducto(productoEdit.getIdProducto());
+        if(productoEdit == null){
+            return ResponseEntity.badRequest()
+                    .body("No fue posible editar el producto");
+        }
+        return ResponseEntity.ok(productoEdit);
     }
 
 }
