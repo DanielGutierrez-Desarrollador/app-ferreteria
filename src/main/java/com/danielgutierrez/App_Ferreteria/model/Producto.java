@@ -16,7 +16,7 @@ public class Producto {
     private String categoria;
     private double precio;
     private String stock;
-    private String Descripcion;
+    private String descripcion;
 
     public Producto() {
     }
@@ -28,7 +28,7 @@ public class Producto {
         this.categoria = categoria;
         this.precio = precio;
         this.stock = stock;
-        Descripcion = descripcion;
+        this.descripcion = descripcion;
     }
 
     public Long getIdProducto() {
@@ -80,10 +80,10 @@ public class Producto {
     }
 
     public String getDescripcion() {
-        return Descripcion;
+        return descripcion;
     }
 
     public void setDescripcion(String descripcion) {
-        Descripcion = descripcion;
+        this.descripcion = descripcion;
     }
 }

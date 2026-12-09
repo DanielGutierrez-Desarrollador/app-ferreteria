@@ -50,6 +50,7 @@ public class ProductoService implements IProductoService{
             return null;
         }
 
+
         //Actualizamos lod datos con el producto
         prodExistente.setCategoria(producto.getCategoria());
         prodExistente.setDescripcion(producto.getDescripcion());
@@ -76,4 +77,8 @@ public class ProductoService implements IProductoService{
         productoRepo.deleteById(idProducto);
         return true;
     }
+
+    //Validar si cada uno de los elementos es null o no.
+    
+
 }
