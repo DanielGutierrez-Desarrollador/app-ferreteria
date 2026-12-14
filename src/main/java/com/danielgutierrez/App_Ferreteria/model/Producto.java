@@ -14,14 +14,14 @@ public class Producto {
     private String nombre;
     private String marca;
     private String categoria;
-    private double precio;
-    private String stock;
+    private Double precio;
+    private int stock;
     private String descripcion;
 
     public Producto() {
     }
 
-    public Producto(Long idProducto, String nombre, String marca, String categoria, double precio, String stock, String descripcion) {
+    public Producto(Long idProducto, String nombre, String marca, String categoria, Double precio, int stock, String descripcion) {
         this.idProducto = idProducto;
         this.nombre = nombre;
         this.marca = marca;
@@ -63,19 +63,19 @@ public class Producto {
         this.categoria = categoria;
     }
 
-    public String getStock() {
+    public int getStock() {
         return stock;
     }
 
-    public void setStock(String stock) {
+    public void setStock(int stock) {
         this.stock = stock;
     }
 
-    public double getPrecio() {
+    public Double getPrecio() {
         return precio;
     }
 
-    public void setPrecio(double precio) {
+    public void setPrecio(Double precio) {
         this.precio = precio;
     }
 
