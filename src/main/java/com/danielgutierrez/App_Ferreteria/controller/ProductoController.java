@@ -72,7 +72,7 @@ public class ProductoController {
     }
 
     //Endpoint de editar un producto
-    @PutMapping()
+    @PutMapping("/editar/{idProducto}")
     public ResponseEntity<?> editarProducto(@PathVariable Long idProducto,
                                    @RequestBody Producto productoModificar){
 

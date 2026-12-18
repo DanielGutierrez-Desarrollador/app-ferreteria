@@ -22,6 +22,14 @@ public class ProductoService implements IProductoService{
         if (producto == null) {
             return null;
         }
+
+        //Validar si cada uno de los elementos es null o no
+        boolean valido = this.validarDatos(producto);
+
+        if (valido == false){
+            return null;
+        }
+
         //Id se genera automaticamnete en la BD y con esto la devolvemos junto con el producto
         return productoRepo.save(producto);
 
@@ -47,6 +55,13 @@ public class ProductoService implements IProductoService{
 
         //Validar
         if (prodExistente == null){
+            return null;
+        }
+
+        //Validar si cada uno de los elementos es null o no
+        boolean valido = this.validarDatos(producto);
+
+        if (valido == false){
             return null;
         }
 
@@ -76,4 +91,35 @@ public class ProductoService implements IProductoService{
         productoRepo.deleteById(idProducto);
         return true;
     }
+
+
+
+    //Validar si cada uno de los elementos es null o no.
+    public boolean validarDatos (Producto producto){
+        if(producto.getNombre() == null || producto.getNombre().isBlank() ){
+            return false;
+        }
+
+        if(producto.getMarca() == null || producto.getMarca().isBlank() ){
+            return false;
+        }
+
+        if(producto.getCategoria() == null || producto.getCategoria().isBlank() ){
+            return false;
+        }
+
+        if(producto.getPrecio() == null || producto.getPrecio() <= 0 ){
+            return false;
+        }
+
+        if(producto.getStock() <= 0 ){
+            return false;
+        }
+
+        if(producto.getDescripcion() == null || producto.getDescripcion().isBlank() ){
+            return false;
+        }
+        return true;
+    }
+
 }
