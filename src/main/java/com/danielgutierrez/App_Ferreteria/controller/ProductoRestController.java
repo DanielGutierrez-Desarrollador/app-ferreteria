@@ -10,11 +10,11 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/producto")
-public class ProductoController {
+public class ProductoRestController {
 
     public final IProductoService producServ;
 
-    public ProductoController(IProductoService producServ) {
+    public ProductoRestController(IProductoService producServ) {
         this.producServ = producServ;
     }
 
